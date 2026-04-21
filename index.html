@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nikitha R Patil</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+
+  <style>
+    .terminal-box {
+      background: radial-gradient(circle at top, #1e1b4b, #0f172a);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .glow-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .glow-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(270deg, #7c3aed, #4f46e5, #9333ea);
+      background-size: 400% 400%;
+      animation: glowMove 6s linear infinite;
+      z-index: 0;
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    .dark .glow-card:hover::before {
+      opacity: 1;
+    }
+
+    .glow-card > * {
+      position: relative;
+      z-index: 1;
+      border-radius: 12px;
+    }
+
+    @keyframes glowMove {
+      0% { background-position: 0% }
+      100% { background-position: 400% }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-slate-800 dark:bg-slate-900 dark:text-white transition">
+
+<!-- NAV -->
+<nav class="flex justify-between items-center p-6">
+  <div>
+    <h1 class="text-xl font-bold">Nikitha R Patil</h1>
+    <p class="text-sm text-slate-500 dark:text-gray-400">AI & Data Science Intern</p>
+  </div>
+
+  <div class="space-x-4 hidden md:block">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <button onclick="toggleTheme()" class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded">
+    🌙
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="md:hidden flex justify-center gap-4 pb-4">
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="flex flex-col md:flex-row items-center gap-10 px-6 py-12 text-center md:text-left">
+
+  <!-- TEXT -->
+  <div class="max-w-xl">
+    <h3 class="text-purple-400">AI & DATA SCIENCE INTERN</h3>
+    <h1 class="text-4xl font-bold mt-2">Nikitha R Patil</h1>
+
+    <p class="text-slate-600 dark:text-gray-400 mt-4">
+      Passionate about Machine Learning, Data Science, and solving real-world problems using Python.
+    </p>
+
+    <div class="mt-6 flex flex-wrap gap-3 justify-center md:justify-start">
+
+      <button onclick="scrollToSection('projects')" 
+        class="bg-purple-600 text-white px-5 py-2 rounded-full 
+        shadow-md hover:shadow-xl transform hover:-translate-y-1 transition">
+        View Projects
+      </button>
+
+      <button onclick="scrollToSection('contact')" 
+        class="border px-5 py-2 rounded-full 
+        shadow-md hover:shadow-xl transform hover:-translate-y-1 transition">
+        Contact
+      </button>
+
+      <a href="resume.pdf" download="Nikitha_R_Patil_Resume.pdf"
+        class="bg-indigo-600 text-white px-5 py-2 rounded-full 
+        shadow-md hover:shadow-xl transform hover:-translate-y-1 transition">
+        ⬇ Resume
+      </a>
+
+    </div>
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="terminal-box w-full max-w-xl">
+
+    <div class="flex justify-between items-center px-4 py-2 border-b border-gray-700">
+      <div class="flex gap-2">
+        <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+        <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+        <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+      </div>
+
+      <div class="text-xs text-gray-400 flex items-center gap-2">
+        <span class="text-green-400">●</span> LIVE
+        <span class="border px-2 py-0.5 rounded text-gray-500">zsh</span>
+      </div>
+    </div>
+
+    <div class="p-5 font-mono text-sm">
+      <p class="text-blue-400">nikitha@dev ~ $ whoami</p>
+      <p id="nameLine"></p>
+
+      <p class="text-blue-400 mt-4">nikitha@dev ~ $ cat role.txt</p>
+      <p id="roleLine"></p>
+
+      <p class="text-blue-400 mt-4">nikitha@dev ~ $ ls tech-stack/</p>
+      <div id="skillsLine" class="flex flex-wrap gap-2 mt-2"></div>
+
+      <p class="text-blue-400 mt-4">nikitha@dev ~ $ <span class="animate-pulse">▍</span></p>
+    </div>
+
+    <div class="flex justify-between text-xs text-gray-500 px-4 py-2 border-t border-gray-700">
+      <span>UTF-8</span>
+      <span>NODE 20 ● MAIN</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="px-6 py-12 text-center">
+  <h2 class="text-3xl font-bold">Projects</h2>
+
+  <div class="grid md:grid-cols-3 gap-6 mt-6">
+
+    <!-- CARD -->
+    <div class="glow-card bg-slate-100 dark:bg-slate-800 p-6 rounded-xl 
+    shadow-md hover:shadow-2xl transform hover:-translate-y-3 transition">
+      <h3 class="text-xl font-semibold">Frontend</h3>
+      <p class="text-slate-600 dark:text-gray-400 mt-2">Frontend project.</p>
+      <a href="https://github.com/Nikitha-sirpi/Frontend" target="_blank"
+      class="inline-block mt-4 text-indigo-500 hover:underline">🔗 View Repository</a>
+    </div>
+
+    <div class="glow-card bg-slate-100 dark:bg-slate-800 p-6 rounded-xl 
+    shadow-md hover:shadow-2xl transform hover:-translate-y-3 transition">
+      <h3 class="text-xl font-semibold">Jowar Crop ML</h3>
+      <p class="text-slate-600 dark:text-gray-400 mt-2">Prediction system.</p>
+      <a href="https://github.com/NikithaRPatil/Jowar-Crop-price-prediction-using-ML" target="_blank"
+      class="inline-block mt-4 text-indigo-500 hover:underline">🔗 View Repository</a>
+    </div>
+
+    <div class="glow-card bg-slate-100 dark:bg-slate-800 p-6 rounded-xl 
+    shadow-md hover:shadow-2xl transform hover:-translate-y-3 transition">
+      <h3 class="text-xl font-semibold">Todo Python</h3>
+      <p class="text-slate-600 dark:text-gray-400 mt-2">Task manager.</p>
+      <a href="https://github.com/Nikitha-sirpi/todo-python" target="_blank"
+      class="inline-block mt-4 text-indigo-500 hover:underline">🔗 View Repository</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="px-6 py-12 text-center">
+  <h2 class="text-3xl font-bold mb-6">Skills</h2>
+
+  <div class="grid md:grid-cols-3 gap-6">
+
+    <div class="glow-card bg-slate-100 dark:bg-slate-800 p-6 rounded-xl 
+    shadow-md hover:shadow-2xl transform hover:-translate-y-3 transition">
+      <h3 class="font-semibold mb-2">Frontend</h3>
+      <div class="flex flex-wrap gap-2">
+        <span class="bg-gray-300 dark:bg-gray-700 px-2 py-1 rounded">HTML</span>
+        <span class="bg-gray-300 dark:bg-gray-700 px-2 py-1 rounded">CSS</span>
+        <span class="bg-gray-300 dark:bg-gray-700 px-2 py-1 rounded">JS</span>
+      </div>
+    </div>
+
+    <div class="glow-card bg-slate-100 dark:bg-slate-800 p-6 rounded-xl 
+    shadow-md hover:shadow-2xl transform hover:-translate-y-3 transition">
+      <h3 class="font-semibold mb-2">Programming</h3>
+      <div class="flex flex-wrap gap-2">
+        <span class="bg-gray-300 dark:bg-gray-700 px-2 py-1 rounded">Python</span>
+        <span class="bg-gray-300 dark:bg-gray-700 px-2 py-1 rounded">SQL</span>
+      </div>
+    </div>
+
+    <div class="glow-card bg-slate-100 dark:bg-slate-800 p-6 rounded-xl 
+    shadow-md hover:shadow-2xl transform hover:-translate-y-3 transition">
+      <h3 class="font-semibold mb-2">AI/Data</h3>
+      <div class="flex flex-wrap gap-2">
+        <span class="bg-gray-300 dark:bg-gray-700 px-2 py-1 rounded">ML</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="px-6 py-12 text-center">
+  <h2 class="text-3xl font-bold mb-4">Contact</h2>
+
+  <div class="flex justify-center gap-4 flex-wrap">
+    <a href="mailto:nikitha.sirpi@gmail.com">📧 Email</a>
+    <a href="https://github.com/Nikitha-sirpi" target="_blank">💻 GitHub</a>
+    <a href="https://www.linkedin.com/in/nikitha-patil-8897512a2/" target="_blank">🔗 LinkedIn</a>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
